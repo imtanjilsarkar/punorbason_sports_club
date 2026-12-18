@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b6b3a" />
+  <title>Member Dashboard — Punorbason Sports Club</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <nav class="topbar auth-topbar">
+    <a href="index.html" class="brand" style="color:var(--text);text-decoration:none;">
+      Punorbason SC
+    </a>
+    <div class="topbar-actions">
+      <button id="langBtn" class="icon-btn auth-icon-btn" aria-label="Change language">বাংলা</button>
+      <button id="themeBtn" class="icon-btn auth-icon-btn" aria-label="Toggle dark mode">Dark</button>
+      <button id="logoutBtn" class="btn btn-outline" style="color:var(--text);border-color:var(--border);">
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="container dashboard-container">
+
+    <!-- Loading state -->
+    <div id="loadingState" class="card">
+      <p>Loading your profile...</p>
+    </div>
+
+    <!-- Main content (hidden until loaded) -->
+    <div id="dashboardContent" style="display:none;">
+
+      <!-- Own Profile + Own Due -->
+      <section class="card profile-header-card">
+        <div class="profile-top">
+          <div class="avatar avatar-lg" id="myAvatar">--</div>
+          <div class="profile-info">
+            <h1 id="myName">Member Name</h1>
+            <p class="profile-meta" id="myUsername">@username</p>
+            <div id="myStatusBadge"></div>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div><span class="label">Phone</span><span id="myPhone">-</span></div>
+          <div><span class="label">Jersey No</span><span id="myJersey">-</span></div>
+          <div><span class="label">Position</span><span id="myPosition">-</span></div>
+          <div><span class="label">Joined</span><span id="myJoinMonth">-</span></div>
+        </div>
+
+        <div class="due-banner" id="myDueBanner">
+          <span class="due-label">Current Due</span>
+          <span class="due-value" id="myDueText">0 tk</span>
+        </div>
+      </section>
+
+      <!-- Pending notice (shown if status = pending) -->
+      <section class="card notice-card" id="pendingNotice" style="display:none;">
+        <h2>Approval Pending</h2>
+        <p>Your profile is waiting for admin approval. Fee data and member details will unlock once approved.</p>
+      </section>
+
+      <!-- Tabs (hidden if pending) -->
+      <div id="feeSections">
+
+        <!-- Own Fee History -->
+        <section class="card">
+          <h2>My Fee History</h2>
+          <div class="table-wrap">
+            <table class="data-table" id="myFeesTable">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Paid Date</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- All Members -->
+        <section class="card">
+          <h2>All Members</h2>
+          <div id="allMembersList" class="members-list"></div>
+        </section>
+
+        <!-- All Fees -->
+        <section class="card">
+          <h2>All Members Fees</h2>
+          <div class="table-wrap">
+            <table class="data-table" id="allFeesTable">
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Month</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/members.js"></script>
+</body>
+</html>

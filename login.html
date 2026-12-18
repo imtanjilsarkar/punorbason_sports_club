@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b6b3a" />
+  <title>Login — Punorbason Sports Club</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <nav class="topbar auth-topbar">
+    <a href="index.html" class="brand" style="color:var(--text);text-decoration:none;">
+      Punorbason SC
+    </a>
+    <div class="topbar-actions">
+      <button id="langBtn" class="icon-btn auth-icon-btn" aria-label="Change language">বাংলা</button>
+      <button id="themeBtn" class="icon-btn auth-icon-btn" aria-label="Toggle dark mode">Dark</button>
+    </div>
+  </nav>
+
+  <main class="auth-container">
+    <section class="card auth-card">
+      <h1 data-i18n="loginTitle">Member Login</h1>
+      <p class="auth-sub" data-i18n="loginSub">Log in with your username and 4-digit PIN.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginUsername" data-i18n="username">Username</label>
+          <input type="text" id="loginUsername" autocomplete="username" required />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPin" data-i18n="pin">4-Digit PIN</label>
+          <input type="password" id="loginPin" maxlength="20"
+                 autocomplete="current-password" required />
+          <div class="form-hint" data-i18n="adminHint">
+            Admin: use admin username + password (6+ characters).
+          </div>
+        </div>
+
+        <div class="form-error" id="loginError"></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn" data-i18n="loginSubmit">
+          Login
+        </button>
+      </form>
+
+      <p class="auth-footer">
+        <span data-i18n="noAccount">New member?</span>
+        <a href="index.html#profile" data-i18n="makeProfileLink">Make Profile</a>
+      </p>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
