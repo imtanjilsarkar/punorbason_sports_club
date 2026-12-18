@@ -53,7 +53,8 @@ function closeModal() {
   document.body.style.overflow = "";
 }
 
-if (openBtn) openBtn.addEventListener("click", openModal);
+document.querySelectorAll("[data-open-profile]").forEach((b) => b.addEventListener("click", openModal));
+if (location.hash === "#profile") setTimeout(openModal, 400);
 if (closeBtn) closeBtn.addEventListener("click", closeModal);
 
 if (modal) {

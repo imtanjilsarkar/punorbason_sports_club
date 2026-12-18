@@ -1,71 +1,115 @@
 import { db } from "./firebase-config.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { t, getLang, onLangChange } from "./ui.js";
+import { countUp, observeReveals } from "./site.js";
 
-function initials(name = "") {
-  return name.trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "--";
+const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const initials = (name = "") => name.trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "--";
+
+const POSITIONS = ["Forward", "Midfielder", "Defender", "Goalkeeper", "Substitute"];
+let members = [];
+let announcements = [];
+let activeFilter = "all";
+
+// ---------- SQUAD ----------
+function renderFilters() {
+  const box = document.getElementById("squadFilters");
+  if (!box) return;
+  const present = POSITIONS.filter(p => members.some(m => m.position === p));
+  if (present.length < 2) { box.innerHTML = ""; return; }
+  box.innerHTML = ["all", ...present].map(p =>
+    `<button role="tab" class="filter ${p === activeFilter ? "on" : ""}" data-f="${p}" aria-selected="${p === activeFilter}">${p === "all" ? t("all") : t(p)}</button>`
+  ).join("");
+}
+
+function renderMembers() {
+  const box = document.getElementById("homeMembersList");
+  if (!box) return;
+  if (!members.length) {
+    box.innerHTML = `<p class="empty">${t("noMembers")}</p>`;
+    return;
+  }
+  const list = members.filter(m => activeFilter === "all" || m.position === activeFilter);
+  box.innerHTML = list.map((m, i) => `
+    <article class="player rv" style="--d:${Math.min(i, 8) * 0.05}s">
+      ${m.jerseyNo ? `<span class="p-num" aria-hidden="true">${esc(m.jerseyNo)}</span>` : ""}
+      <div class="p-avatar">${esc(initials(m.name))}</div>
+      <h3 class="p-name">${esc(m.name || "Unnamed")}</h3>
+      <p class="p-pos">${m.position ? esc(t(m.position)) : t("player")}${m.jerseyNo ? "" : ` · ${t("noJersey")}`}</p>
+    </article>`).join("");
+  observeReveals(box);
 }
 
 async function loadPublicMembers() {
-  const container = document.getElementById("homeMembersList");
-  if (!container) return;
-
+  const box = document.getElementById("homeMembersList");
+  if (!box) return;
   try {
     const snap = await getDocs(collection(db, "members"));
-    const members = snap.docs
+    members = snap.docs
       .map(d => ({ id: d.id, ...d.data() }))
-      .filter(m => m.status === "active" || m.role === "admin") // show approved members
+      .filter(m => m.status === "active" || m.role === "admin")
       .sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
-    if (members.length === 0) {
-      container.innerHTML = `<p style="color:var(--muted);font-size:.9rem;">No members yet.</p>`;
-      return;
-    }
+    const stat = document.getElementById("statMembers");
+    if (stat) countUp(stat, members.length);
 
-    container.innerHTML = members.map(m => `
-      <div class="member-row">
-        <div class="member-left">
-          <div class="avatar">${initials(m.name)}</div>
-          <div>
-            <div class="member-name">${m.name || "Unnamed"}</div>
-            <div class="member-sub">
-              ${m.jerseyNo ? `#${m.jerseyNo}` : "No jersey"} · ${m.position || "Player"}
-            </div>
-          </div>
-        </div>
-      </div>
-    `).join("");
+    renderFilters();
+    renderMembers();
   } catch (err) {
     console.error(err);
-    container.innerHTML = `<p style="color:var(--danger);font-size:.9rem;">Could not load members.</p>`;
+    box.innerHTML = `<p class="empty">${t("loadFail")}</p>`;
+    const stat = document.getElementById("statMembers");
+    if (stat) stat.textContent = "—";
   }
+}
+
+document.getElementById("squadFilters")?.addEventListener("click", (e) => {
+  const b = e.target.closest(".filter");
+  if (!b) return;
+  activeFilter = b.dataset.f;
+  renderFilters();
+  renderMembers();
+});
+
+// ---------- ANNOUNCEMENTS ----------
+function renderAnnouncements() {
+  const box = document.getElementById("homeAnnouncements");
+  if (!box) return;
+  if (!announcements.length) {
+    box.innerHTML = `<p class="empty">${t("noNews")}</p>`;
+    return;
+  }
+  const fmt = new Intl.DateTimeFormat(getLang() === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+  box.innerHTML = announcements.map((a, i) => {
+    const d = a.createdAt?.seconds ? fmt.format(new Date(a.createdAt.seconds * 1000)) : "";
+    return `
+    <article class="news-item rv ${i === 0 ? "featured" : ""}" style="--d:${Math.min(i, 5) * 0.06}s">
+      <span class="n-date">${esc(d)}</span>
+      <div class="n-body">
+        <h3>${esc(a.title || "")}</h3>
+        <p>${esc(a.body || "")}</p>
+      </div>
+    </article>`;
+  }).join("");
+  observeReveals(box);
 }
 
 async function loadAnnouncements() {
-  const container = document.getElementById("homeAnnouncements");
-  if (!container) return;
-
+  const box = document.getElementById("homeAnnouncements");
+  if (!box) return;
   try {
     const snap = await getDocs(collection(db, "announcements"));
-    const list = snap.docs
+    announcements = snap.docs
       .map(d => ({ id: d.id, ...d.data() }))
       .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-
-    if (list.length === 0) {
-      container.innerHTML = `<p style="color:var(--muted);font-size:.9rem;">No announcements yet.</p>`;
-      return;
-    }
-
-    container.innerHTML = list.map(a => `
-      <div style="padding:10px 0;border-bottom:1px solid var(--border);">
-        <div style="font-weight:600;">${a.title || ""}</div>
-        <div style="font-size:.9rem;color:var(--muted);margin-top:2px;">${a.body || ""}</div>
-      </div>
-    `).join("");
   } catch (err) {
     console.error(err);
-    container.innerHTML = `<p style="color:var(--muted);font-size:.9rem;">No announcements yet.</p>`;
+    announcements = [];
   }
+  renderAnnouncements();
 }
+
+onLangChange(() => { renderFilters(); renderMembers(); renderAnnouncements(); });
 
 loadPublicMembers();
 loadAnnouncements();

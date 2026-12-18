@@ -3,64 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b6b3a" />
+  <meta name="theme-color" content="#0e3d2b" />
+  <meta name="description" content="Punorbason Sports Club — our village, our ground, our team. Matches, news, gallery and membership." />
   <title>Punorbason Sports Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="images/field-1.jpg" />
+
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script>
+    // set theme before paint to avoid a flash
+    (function(){var t=localStorage.getItem('psc-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();
+  </script>
 </head>
-<body>
+<body class="site">
 
-  <!-- ===== HERO HEADER ===== -->
-  <header class="hero" id="hero">
-    <div class="hero-slides">
-      <div class="hero-slide active" style="background-image:url('images/field-1.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('images/field-2.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('images/field-3.jpg')"></div>
-      <div class="hero-slide" style="background-image:url('images/field-4.jpg')"></div>
-    </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <div class="hero-overlay"></div>
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" aria-label="Punorbason Sports Club">
+        <span class="crest" aria-hidden="true">P</span>
+        <span class="nav-brand-text">Punorbason <em>SC</em></span>
+      </a>
 
-    <nav class="topbar">
-      <span class="brand">Punorbason SC</span>
-      <div class="topbar-actions">
-        <button id="langBtn" class="icon-btn" aria-label="Change language">বাংলা</button>
-        <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">Dark</button>
-        <a href="login.html" class="btn btn-outline" data-i18n="login">Login</a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#news" data-i18n="navNews">News</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#squad" data-i18n="navSquad">Squad</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langBtn" class="chip-btn" aria-label="Change language">বাংলা</button>
+        <button id="themeBtn" class="chip-btn" aria-label="Toggle dark mode">Dark</button>
+        <a href="login.html" class="nav-login" data-i18n="login">Login</a>
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
       </div>
-    </nav>
-
-    <div class="hero-content">
-      <h1 data-i18n="clubName">Punorbason Sports Club</h1>
-      <p class="tagline" data-i18n="tagline">Our Village, Our Ground, Our Team</p>
-      <button class="btn btn-primary" id="openProfileModal" data-i18n="makeProfile">
-        Make Profile
-      </button>
     </div>
   </header>
 
-  <!-- ===== MAIN CONTENT ===== -->
-    <!-- ===== MAIN CONTENT ===== -->
-  <main class="container">
-    <section class="card">
-      <h2 data-i18n="announcements">Announcements</h2>
-      <div id="homeAnnouncements">
-        <p data-i18n="comingSoon">Coming soon...</p>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="hero-slides" id="heroSlides">
+      <div class="slide active" style="background-image:url('images/field-1.jpg')"></div>
+      <div class="slide" style="background-image:url('images/field-3.jpg')"></div>
+      <div class="slide" style="background-image:url('images/field-2.jpg')"></div>
+      <div class="slide" style="background-image:url('images/field-4.jpg')"></div>
+    </div>
+    <div class="hero-shade"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow eyebrow-light hero-in" style="--d:.15s"><span data-i18n="heroEyebrow">Village Football Club</span></p>
+      <h1 class="hero-title">
+        <span class="line"><span data-i18n="heroL1">Our village.</span></span>
+        <span class="line"><span data-i18n="heroL2">Our ground.</span></span>
+        <span class="line accent"><span data-i18n="heroL3">Our team.</span></span>
+      </h1>
+      <p class="hero-sub hero-in" style="--d:.85s" data-i18n="heroSub">A club built by the people of the village, for the people of the village.</p>
+      <div class="hero-cta hero-in" style="--d:1s">
+        <button class="s-btn s-btn-accent" id="openProfileModal" data-open-profile>
+          <span data-i18n="joinClub">Join the club</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <a class="s-btn s-btn-ghost" href="login.html" data-i18n="login">Login</a>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <a href="#matches" class="hero-next" id="heroNext" hidden>
+        <span class="hero-next-label" data-i18n="nextMatchMini">Next match</span>
+        <span class="hero-next-main" id="heroNextText"></span>
+      </a>
+      <div class="hero-pager" aria-hidden="true">
+        <span class="pager-count"><b id="pagerNow">01</b> / <span id="pagerTotal">04</span></span>
+        <div class="pager-bars" id="pagerBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- ===== ABOUT ===== -->
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-text">
+          <p class="eyebrow rv"><span data-i18n="aboutEyebrow">About the club</span></p>
+          <h2 class="h2 rv" style="--d:.08s" data-i18n="aboutTitle">Rooted in the village. Played with pride.</h2>
+          <p class="lead rv" style="--d:.16s" data-i18n="aboutP1">Punorbason Sports Club brings young people together on the open ground every week. It is where friendships are made, where skills grow, and where the whole village gathers on match day.</p>
+          <p class="body rv" style="--d:.24s" data-i18n="aboutP2">Anyone from the village can join. Make a profile, get approved by the club, and track your membership right here.</p>
+
+          <dl class="facts rv" style="--d:.32s">
+            <div><dt id="statMembers">—</dt><dd data-i18n="statMembers">Active members</dd></div>
+            <div><dt>1</dt><dd data-i18n="statHome">Home ground</dd></div>
+            <div><dt>∞</dt><dd data-i18n="statOpen">Open to all</dd></div>
+          </dl>
+        </div>
+
+        <figure class="about-photo rv-img">
+          <div class="about-frame"></div>
+          <div class="about-img-wrap">
+            <img src="images/field-3-sm.jpg" alt="Players on the village ground under a blue sky" loading="lazy" data-parallax />
+          </div>
+        </figure>
       </div>
     </section>
 
-    <section class="card">
-      <h2 data-i18n="members">Members</h2>
-      <div id="homeMembersList" class="members-list">
-        <p data-i18n="comingSoon">Loading members...</p>
+    <!-- ===== MATCHES ===== -->
+    <section class="section matches" id="matches" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-light rv"><span data-i18n="matchesEyebrow">Matches</span></p>
+          <h2 class="h2 h2-light rv" style="--d:.08s" data-i18n="matchesTitle">Match day</h2>
+        </div>
+
+        <div class="matches-grid">
+          <article class="next-match rv" id="nextMatchCard" hidden>
+            <div class="nm-top">
+              <span class="tag" data-i18n="nextMatch">Next match</span>
+              <span class="nm-note" id="nmNote"></span>
+            </div>
+            <div class="nm-teams">
+              <span class="nm-team">Punorbason <em>SC</em></span>
+              <span class="nm-vs">vs</span>
+              <span class="nm-team" id="nmOpponent">—</span>
+            </div>
+            <p class="nm-when" id="nmWhen"></p>
+            <div class="countdown" id="countdown" role="timer" aria-live="off">
+              <div><b id="cdD">00</b><span data-i18n="days">Days</span></div>
+              <div><b id="cdH">00</b><span data-i18n="hours">Hours</span></div>
+              <div><b id="cdM">00</b><span data-i18n="mins">Mins</span></div>
+              <div><b id="cdS">00</b><span data-i18n="secs">Secs</span></div>
+            </div>
+          </article>
+
+          <div class="results rv" style="--d:.1s" id="resultsBox" hidden>
+            <h3 class="results-title" data-i18n="results">Recent results</h3>
+            <ul class="results-list" id="resultsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWS ===== -->
+    <section class="section news" id="news">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow rv"><span data-i18n="newsEyebrow">Club news</span></p>
+          <h2 class="h2 rv" style="--d:.08s" data-i18n="newsTitle">Announcements</h2>
+        </div>
+        <div id="homeAnnouncements" class="news-list">
+          <div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="section gallery" id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow rv"><span data-i18n="galleryEyebrow">Gallery</span></p>
+          <h2 class="h2 rv" style="--d:.08s" data-i18n="galleryTitle">Life on the ground</h2>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== SQUAD ===== -->
+    <section class="section squad" id="squad">
+      <div class="wrap">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow rv"><span data-i18n="squadEyebrow">The squad</span></p>
+            <h2 class="h2 rv" style="--d:.08s" data-i18n="squadTitle">Our members</h2>
+          </div>
+          <div class="filters rv" id="squadFilters" role="tablist" aria-label="Filter by position"></div>
+        </div>
+        <div id="homeMembersList" class="squad-grid">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== JOIN ===== -->
+    <section class="section join" id="join">
+      <div class="join-bg"></div>
+      <div class="wrap join-inner">
+        <p class="eyebrow eyebrow-light rv"><span data-i18n="joinEyebrow">Become a member</span></p>
+        <h2 class="h2 h2-light rv" style="--d:.08s" data-i18n="joinTitle">Your place on the team is waiting.</h2>
+
+        <ol class="steps">
+          <li class="rv" style="--d:.12s"><span class="step-n">01</span><h3 data-i18n="step1t">Make your profile</h3><p data-i18n="step1d">Add your name, phone number and a 4-digit PIN.</p></li>
+          <li class="rv" style="--d:.22s"><span class="step-n">02</span><h3 data-i18n="step2t">Get approved</h3><p data-i18n="step2d">The club admin reviews and approves your profile.</p></li>
+          <li class="rv" style="--d:.32s"><span class="step-n">03</span><h3 data-i18n="step3t">Track everything</h3><p data-i18n="step3d">See your monthly fees and the full squad any time.</p></li>
+        </ol>
+
+        <div class="join-cta rv" style="--d:.4s">
+          <button class="s-btn s-btn-accent" data-open-profile><span data-i18n="makeProfile">Make Profile</span></button>
+          <a class="s-btn s-btn-ghost" href="login.html" data-i18n="login">Login</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; 2026 Punorbason Sports Club</p>
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a href="#top" class="nav-brand footer-brand"><span class="crest" aria-hidden="true">P</span><span class="nav-brand-text">Punorbason <em>SC</em></span></a>
+        <p class="footer-about" data-i18n="footerAbout">Our village, our ground, our team.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footerLinks">Explore</h4>
+        <ul>
+          <li><a href="#about" data-i18n="navAbout">About</a></li>
+          <li><a href="#gallery" data-i18n="navGallery">Gallery</a></li>
+          <li><a href="login.html" data-i18n="login">Login</a></li>
+        </ul>
+      </div>
+      <div id="footerContact">
+        <h4 data-i18n="footerContact">Contact</h4>
+        <ul id="footerContactList"></ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>&copy; 2026 Punorbason Sports Club. <span data-i18n="footerRights">All rights reserved.</span></span>
+    </div>
   </footer>
 
-  <!-- ===== PROFILE CREATION MODAL ===== -->
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" id="lbClose" data-i18n-aria="close" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" data-i18n-aria="prev" aria-label="Previous">&#8592;</button>
+    <button class="lb-btn lb-next" id="lbNext" data-i18n-aria="next" aria-label="Next">&#8594;</button>
+    <figure class="lb-fig">
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+
+  <!-- ===== PROFILE CREATION MODAL (logic unchanged) ===== -->
   <div class="modal-backdrop" id="profileModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -70,28 +257,24 @@
 
       <form id="profileForm" novalidate>
         <div class="form-group">
-          <label for="fullName" data-i18n="fullName">Full Name <span class="required">*</span></label>
+          <label for="fullName"><span data-i18n="fullName">Full Name</span> <span class="required">*</span></label>
           <input type="text" id="fullName" name="fullName" autocomplete="name" required />
         </div>
 
         <div class="form-group">
-          <label for="phone" data-i18n="phone">Mobile Number <span class="required">*</span></label>
+          <label for="phone"><span data-i18n="phone">Mobile Number</span> <span class="required">*</span></label>
           <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" required />
         </div>
 
         <div class="form-group">
-          <label for="username" data-i18n="username">Username <span class="required">*</span></label>
-          <input type="text" id="username" name="username" autocomplete="username"
-                 pattern="[a-zA-Z0-9_]{3,20}" required />
-          <div class="form-hint" data-i18n="usernameHint">
-            Letters and numbers only, 3-20 characters.
-          </div>
+          <label for="username"><span data-i18n="username">Username</span> <span class="required">*</span></label>
+          <input type="text" id="username" name="username" autocomplete="username" pattern="[a-zA-Z0-9_]{3,20}" required />
+          <div class="form-hint" data-i18n="usernameHint">Letters and numbers only, 3-20 characters.</div>
         </div>
 
         <div class="form-group">
-          <label for="pin" data-i18n="pin">4-Digit PIN <span class="required">*</span></label>
-          <input type="password" id="pin" name="pin" inputmode="numeric" maxlength="4"
-                 pattern="\d{4}" autocomplete="new-password" required />
+          <label for="pin"><span data-i18n="pin">4-Digit PIN</span> <span class="required">*</span></label>
+          <input type="password" id="pin" name="pin" inputmode="numeric" maxlength="4" pattern="\d{4}" autocomplete="new-password" required />
           <div class="form-hint" data-i18n="pinHint">Choose a 4-digit number you will remember.</div>
         </div>
 
@@ -114,18 +297,16 @@
 
         <div class="form-error" id="profileError"></div>
 
-        <button type="submit" class="btn btn-primary btn-block" id="submitProfileBtn" data-i18n="createProfileBtn">
-          Create Profile
-        </button>
+        <button type="submit" class="btn btn-primary btn-block" id="submitProfileBtn" data-i18n="createProfileBtn">Create Profile</button>
       </form>
     </div>
   </div>
 
-  <!-- Toast container -->
   <div class="toast-container" id="toastContainer"></div>
 
   <script type="module" src="js/ui.js"></script>
   <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/site.js"></script>
   <script type="module" src="js/home.js"></script>
 </body>
 </html>
