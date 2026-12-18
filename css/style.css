@@ -719,3 +719,77 @@ textarea:focus {
 .data-table tr:last-child td {
   border-bottom: none;
 }
+
+/* ===== ADMIN DASHBOARD ===== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.summary-card {
+  padding: 14px;
+  margin-bottom: 0;
+}
+
+.summary-label {
+  display: block;
+  font-size: .78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  margin-bottom: 4px;
+}
+
+.summary-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.fee-matrix td,
+.fee-matrix th {
+  text-align: center;
+  font-size: .82rem;
+  padding: 8px 6px;
+}
+
+.fee-matrix .member-col {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fee-cell {
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .15s ease;
+}
+
+.fee-cell.paid {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.fee-cell.unpaid {
+  background: transparent;
+  color: var(--muted);
+}
+
+.fee-cell:hover {
+  background: var(--border);
+}
+
+.fee-check {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+@media (min-width: 600px) {
+  .summary-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b6b3a" />
+  <title>Admin Dashboard — Punorbason Sports Club</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <nav class="topbar auth-topbar">
+    <a href="index.html" class="brand" style="color:var(--text);text-decoration:none;">
+      Punorbason SC
+    </a>
+    <div class="topbar-actions">
+      <button id="langBtn" class="icon-btn auth-icon-btn">বাংলা</button>
+      <button id="themeBtn" class="icon-btn auth-icon-btn">Dark</button>
+      <button id="logoutBtn" class="btn btn-outline" style="color:var(--text);border-color:var(--border);">
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="container dashboard-container">
+    <h1 style="font-size:1.4rem;margin-bottom:16px;">Admin Dashboard</h1>
+
+    <!-- Summary Cards -->
+    <div class="summary-grid" id="summaryGrid">
+      <div class="card summary-card">
+        <span class="summary-label">Members</span>
+        <span class="summary-value" id="statMembers">-</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">Collected (This Month)</span>
+        <span class="summary-value" id="statCollected">-</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">Total Due</span>
+        <span class="summary-value" id="statDue">-</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">Pending Approvals</span>
+        <span class="summary-value" id="statPending">-</span>
+      </div>
+    </div>
+
+    <!-- Pending Approvals -->
+    <section class="card">
+      <h2>Pending Approvals</h2>
+      <div id="pendingList" class="members-list">
+        <p style="color:var(--muted);font-size:.9rem;">No pending approvals.</p>
+      </div>
+    </section>
+
+    <!-- Fee Entry (Bulk + Single) -->
+    <section class="card">
+      <h2>Fee Management</h2>
+      <p class="form-hint" style="margin-bottom:12px;">
+        Click a cell to mark that month paid or unpaid. Use checkboxes to bulk-mark multiple months for one member.
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table fee-matrix" id="feeMatrix">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="bulkPaidBtn">Mark Selected Paid (50 tk each)</button>
+        <button class="btn btn-secondary" id="bulkUnpaidBtn">Mark Selected Unpaid</button>
+      </div>
+    </section>
+
+    <!-- Manual Add Member -->
+    <section class="card">
+      <h2>Add Member Manually</h2>
+      <form id="addMemberForm">
+        <div class="profile-grid" style="border:none;padding:0;margin:0;">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="newName" required />
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" id="newPhone" required />
+          </div>
+          <div class="form-group">
+            <label>Username *</label>
+            <input type="text" id="newUsername" required />
+          </div>
+          <div class="form-group">
+            <label>4-Digit PIN *</label>
+            <input type="password" id="newPin" maxlength="4" required />
+          </div>
+          <div class="form-group">
+            <label>Jersey No</label>
+            <input type="text" id="newJersey" />
+          </div>
+          <div class="form-group">
+            <label>Position</label>
+            <select id="newPosition">
+              <option value="">Select...</option>
+              <option value="Forward">Forward</option>
+              <option value="Midfielder">Midfielder</option>
+              <option value="Defender">Defender</option>
+              <option value="Goalkeeper">Goalkeeper</option>
+              <option value="Substitute">Substitute</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-error" id="addMemberError"></div>
+        <button type="submit" class="btn btn-primary" id="addMemberBtn">Add Member</button>
+      </form>
+    </section>
+
+  </main>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

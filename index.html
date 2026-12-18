@@ -39,15 +39,20 @@
   </header>
 
   <!-- ===== MAIN CONTENT ===== -->
+    <!-- ===== MAIN CONTENT ===== -->
   <main class="container">
     <section class="card">
       <h2 data-i18n="announcements">Announcements</h2>
-      <p data-i18n="comingSoon">Coming soon...</p>
+      <div id="homeAnnouncements">
+        <p data-i18n="comingSoon">Coming soon...</p>
+      </div>
     </section>
 
     <section class="card">
       <h2 data-i18n="members">Members</h2>
-      <p data-i18n="comingSoon">Coming soon...</p>
+      <div id="homeMembersList" class="members-list">
+        <p data-i18n="comingSoon">Loading members...</p>
+      </div>
     </section>
   </main>
 
@@ -121,5 +126,6 @@
 
   <script type="module" src="js/ui.js"></script>
   <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>
